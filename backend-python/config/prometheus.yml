@@ -1,0 +1,26 @@
+# Prometheus 配置文件 — e-commerce_agent 智能客服系统
+
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+  external_labels:
+    cluster: 'ecommerce_agent'
+    environment: 'production'
+
+rule_files:
+  - "alerts/*.yml"
+
+scrape_configs:
+  # e-commerce_agent 主应用指标
+  - job_name: 'e-commerce-agent-app'
+    static_configs:
+      - targets: ['ecommerce_agent:8000']
+        labels:
+          service: 'ecommerce_agent'
+    scrape_interval: 10s
+    metrics_path: '/metrics'
+
+  # Prometheus 自监控
+  - job_name: 'prometheus'
+    static_configs:
+      - targets: ['localhost:9090']
